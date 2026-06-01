@@ -3,6 +3,10 @@ import requests
 
 app = Flask(__name__)
 
+@app.route('/')
+def home():
+    return "Bot is running"
+
 TOKEN = "8949355852:AAE4qG2r6rcSpWPe7gWAOFh1nrO8yjQiKP8"
 CHAT_ID = "6987618307"
 
@@ -32,4 +36,6 @@ Price: {price}
     return {"status": "ok"}
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000)
+    import os
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port)
